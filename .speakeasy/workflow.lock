@@ -1,0 +1,17 @@
+speakeasyVersion: 1.793.1
+sources: {}
+targets:
+    up-bank:
+        source: Up API
+workflow:
+    workflowVersion: 1.0.0
+    speakeasyVersion: 1.793.1
+    sources:
+        Up API:
+            inputs:
+                - location: spec/openapi.yaml
+            output: .speakeasy/out.openapi.yaml
+    targets:
+        up-bank:
+            target: typescript
+            source: Up API

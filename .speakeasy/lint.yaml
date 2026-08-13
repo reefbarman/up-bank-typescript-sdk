@@ -1,0 +1,6 @@
+lintVersion: 1.0.0
+defaultRuleset: upBankSDK
+rulesets:
+  upBankSDK:
+    rulesets:
+      - speakeasy-recommended

@@ -1,0 +1,65 @@
+overlay: 1.0.0
+info:
+  title: Up schema corrections from the live API documentation
+  version: 1.0.0
+actions:
+  - target: $.components.schemas.AccountTypeEnum
+    description: The upstream enum omits its OpenAPI primitive type.
+    update:
+      type: string
+      x-speakeasy-unknown-values: allow
+  - target: $.components.schemas.OwnershipTypeEnum
+    description: The upstream enum omits its OpenAPI primitive type.
+    update:
+      type: string
+      x-speakeasy-unknown-values: allow
+  - target: $.components.schemas.TransactionStatusEnum
+    description: The upstream enum omits its OpenAPI primitive type.
+    update:
+      type: string
+      x-speakeasy-unknown-values: allow
+  - target: $.components.schemas.CardPurchaseMethodEnum
+    description: The upstream enum omits its OpenAPI primitive type.
+    update:
+      type: string
+      x-speakeasy-unknown-values: allow
+  - target: $.components.schemas.WebhookEventTypeEnum
+    description: The upstream enum omits its OpenAPI primitive type.
+    update:
+      type: string
+      x-speakeasy-unknown-values: allow
+  - target: $.components.schemas.WebhookDeliveryStatusEnum
+    description: The upstream enum omits its OpenAPI primitive type.
+    update:
+      type: string
+      x-speakeasy-unknown-values: allow
+  - target: $.components.schemas.MoneyObject.properties.valueInBaseUnits
+    description: Up documents this value as a signed 64-bit integer.
+    update:
+      format: int64
+  - target: $.components.schemas.TransactionResource.properties.attributes.properties
+    description: The live Up reference documents deepLinkURL although the pinned GitHub document omits it.
+    update:
+      deepLinkURL:
+        type: string
+        format: uri
+        description: A link to view this transaction in the Up application. Added from https://developer.up.com.au/#the-transaction-resource.
+  - target: $.paths["/transactions/{transactionId}/relationships/category"].patch.requestBody
+    description: The category relationship payload is required for this mutation.
+    update:
+      required: true
+  - target: $.paths["/transactions/{transactionId}/relationships/tags"].post.requestBody
+    description: The tag relationship payload is required for this mutation.
+    update:
+      required: true
+  - target: $.paths["/transactions/{transactionId}/relationships/tags"].delete.requestBody
+    description: The tag relationship payload is required for this mutation.
+    update:
+      required: true
+  - target: $.paths["/webhooks"].post.requestBody
+    description: The webhook configuration payload is required when creating a webhook.
+    update:
+      required: true
+  - target: $.paths["/webhooks"].post.callbacks.Event
+    description: The pinned callback key is not a valid OpenAPI runtime expression and cannot be generated safely. Webhook delivery is documented by Up but excluded from this client SDK surface.
+    remove: true

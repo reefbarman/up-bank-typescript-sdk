@@ -1,0 +1,175 @@
+overlay: 1.0.0
+info:
+  title: Structured Up API errors
+  version: 1.0.0
+actions:
+  - target: $.components
+    update:
+      responses:
+        UpAPIError:
+          description: An error returned by the Up API.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  - target: $.paths["/accounts"].get
+    update:
+      x-speakeasy-errors:
+        statusCodes:
+          - default
+      responses:
+        default:
+          $ref: "#/components/responses/UpAPIError"
+  - target: $.paths["/accounts/{id}"].get
+    update:
+      x-speakeasy-errors:
+        statusCodes:
+          - default
+      responses:
+        default:
+          $ref: "#/components/responses/UpAPIError"
+  - target: $.paths["/attachments"].get
+    update:
+      x-speakeasy-errors:
+        statusCodes:
+          - default
+      responses:
+        default:
+          $ref: "#/components/responses/UpAPIError"
+  - target: $.paths["/attachments/{id}"].get
+    update:
+      x-speakeasy-errors:
+        statusCodes:
+          - default
+      responses:
+        default:
+          $ref: "#/components/responses/UpAPIError"
+  - target: $.paths["/categories"].get
+    update:
+      x-speakeasy-errors:
+        statusCodes:
+          - default
+      responses:
+        default:
+          $ref: "#/components/responses/UpAPIError"
+  - target: $.paths["/categories/{id}"].get
+    update:
+      x-speakeasy-errors:
+        statusCodes:
+          - default
+      responses:
+        default:
+          $ref: "#/components/responses/UpAPIError"
+  - target: $.paths["/transactions/{transactionId}/relationships/category"].patch
+    update:
+      x-speakeasy-errors:
+        statusCodes:
+          - default
+      responses:
+        default:
+          $ref: "#/components/responses/UpAPIError"
+  - target: $.paths["/util/ping"].get
+    update:
+      x-speakeasy-errors:
+        statusCodes:
+          - "401"
+          - default
+      responses:
+        default:
+          $ref: "#/components/responses/UpAPIError"
+  - target: $.paths["/tags"].get
+    update:
+      x-speakeasy-errors:
+        statusCodes:
+          - default
+      responses:
+        default:
+          $ref: "#/components/responses/UpAPIError"
+  - target: $.paths["/transactions/{transactionId}/relationships/tags"].post
+    update:
+      x-speakeasy-errors:
+        statusCodes:
+          - default
+      responses:
+        default:
+          $ref: "#/components/responses/UpAPIError"
+  - target: $.paths["/transactions/{transactionId}/relationships/tags"].delete
+    update:
+      x-speakeasy-errors:
+        statusCodes:
+          - default
+      responses:
+        default:
+          $ref: "#/components/responses/UpAPIError"
+  - target: $.paths["/transactions"].get
+    update:
+      x-speakeasy-errors:
+        statusCodes:
+          - default
+      responses:
+        default:
+          $ref: "#/components/responses/UpAPIError"
+  - target: $.paths["/transactions/{id}"].get
+    update:
+      x-speakeasy-errors:
+        statusCodes:
+          - default
+      responses:
+        default:
+          $ref: "#/components/responses/UpAPIError"
+  - target: $.paths["/accounts/{accountId}/transactions"].get
+    update:
+      x-speakeasy-errors:
+        statusCodes:
+          - default
+      responses:
+        default:
+          $ref: "#/components/responses/UpAPIError"
+  - target: $.paths["/webhooks"].get
+    update:
+      x-speakeasy-errors:
+        statusCodes:
+          - default
+      responses:
+        default:
+          $ref: "#/components/responses/UpAPIError"
+  - target: $.paths["/webhooks"].post
+    update:
+      x-speakeasy-errors:
+        statusCodes:
+          - default
+      responses:
+        default:
+          $ref: "#/components/responses/UpAPIError"
+  - target: $.paths["/webhooks/{id}"].get
+    update:
+      x-speakeasy-errors:
+        statusCodes:
+          - default
+      responses:
+        default:
+          $ref: "#/components/responses/UpAPIError"
+  - target: $.paths["/webhooks/{id}"].delete
+    update:
+      x-speakeasy-errors:
+        statusCodes:
+          - default
+      responses:
+        default:
+          $ref: "#/components/responses/UpAPIError"
+  - target: $.paths["/webhooks/{webhookId}/ping"].post
+    update:
+      x-speakeasy-errors:
+        statusCodes:
+          - default
+      responses:
+        default:
+          $ref: "#/components/responses/UpAPIError"
+  - target: $.paths["/webhooks/{webhookId}/logs"].get
+    update:
+      x-speakeasy-errors:
+        statusCodes:
+          - default
+      responses:
+        default:
+          $ref: "#/components/responses/UpAPIError"

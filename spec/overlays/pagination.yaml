@@ -1,0 +1,56 @@
+overlay: 1.0.0
+info:
+  title: Opaque URL pagination
+  version: 1.0.0
+actions:
+  - target: $.paths["/accounts"].get
+    update:
+      x-speakeasy-pagination:
+        type: url
+        outputs:
+          nextUrl: $.links.next
+  - target: $.paths["/attachments"].get
+    description: Up paginates attachments but omits the standard optional page-size parameter from the pinned document. The request parameter also gives generated pagination a request model to retain between pages.
+    update:
+      parameters:
+        - name: page[size]
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+          required: false
+          description: The number of records to return in each page.
+      x-speakeasy-pagination:
+        type: url
+        outputs:
+          nextUrl: $.links.next
+  - target: $.paths["/tags"].get
+    update:
+      x-speakeasy-pagination:
+        type: url
+        outputs:
+          nextUrl: $.links.next
+  - target: $.paths["/transactions"].get
+    update:
+      x-speakeasy-pagination:
+        type: url
+        outputs:
+          nextUrl: $.links.next
+  - target: $.paths["/accounts/{accountId}/transactions"].get
+    update:
+      x-speakeasy-pagination:
+        type: url
+        outputs:
+          nextUrl: $.links.next
+  - target: $.paths["/webhooks"].get
+    update:
+      x-speakeasy-pagination:
+        type: url
+        outputs:
+          nextUrl: $.links.next
+  - target: $.paths["/webhooks/{webhookId}/logs"].get
+    update:
+      x-speakeasy-pagination:
+        type: url
+        outputs:
+          nextUrl: $.links.next

@@ -1,0 +1,31 @@
+overlay: 1.0.0
+info:
+  title: SDK metadata and conservative retry policy
+  version: 1.0.0
+actions:
+  - target: $
+    update:
+      externalDocs:
+        description: Up API developer documentation
+        url: https://developer.up.com.au/
+      x-speakeasy-retries:
+        strategy: backoff
+        backoff:
+          initialInterval: 500
+          maxInterval: 10000
+          maxElapsedTime: 30000
+          exponent: 2
+        statusCodes:
+          - 429
+          - 500
+          - 502
+          - 503
+          - 504
+        retryConnectionErrors: true
+  - target: $.components.securitySchemes.bearer_auth
+    update:
+      description: Personal Access Token created at https://api.up.com.au/getting_started. Keep this broad-access token secret.
+  - target: $.tags[5]
+    description: The pinned upstream document names this SDK group "Utility endpoints".
+    update:
+      name: Utility

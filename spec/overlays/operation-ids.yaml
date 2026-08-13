@@ -1,0 +1,105 @@
+overlay: 1.0.0
+info:
+  title: Stable operation IDs and SDK method names
+  version: 1.0.0
+actions:
+  - target: $.paths["/accounts"].get
+    update:
+      operationId: listAccounts
+      x-speakeasy-group: accounts
+      x-speakeasy-name-override: list
+  - target: $.paths["/accounts/{id}"].get
+    update:
+      operationId: getAccount
+      x-speakeasy-group: accounts
+      x-speakeasy-name-override: getById
+  - target: $.paths["/attachments"].get
+    update:
+      operationId: listAttachments
+      x-speakeasy-group: attachments
+      x-speakeasy-name-override: list
+  - target: $.paths["/attachments/{id}"].get
+    update:
+      operationId: getAttachment
+      x-speakeasy-group: attachments
+      x-speakeasy-name-override: getById
+  - target: $.paths["/categories"].get
+    update:
+      operationId: listCategories
+      x-speakeasy-group: categories
+      x-speakeasy-name-override: list
+  - target: $.paths["/categories/{id}"].get
+    update:
+      operationId: getCategory
+      x-speakeasy-group: categories
+      x-speakeasy-name-override: getById
+  - target: $.paths["/transactions/{transactionId}/relationships/category"].patch
+    update:
+      operationId: updateTransactionCategory
+      x-speakeasy-group: transactions
+      x-speakeasy-name-override: updateCategory
+  - target: $.paths["/util/ping"].get
+    update:
+      operationId: ping
+      x-speakeasy-group: utility
+      x-speakeasy-name-override: ping
+  - target: $.paths["/tags"].get
+    update:
+      operationId: listTags
+      x-speakeasy-group: tags
+      x-speakeasy-name-override: list
+  - target: $.paths["/transactions/{transactionId}/relationships/tags"].post
+    update:
+      operationId: addTransactionTags
+      x-speakeasy-group: transactions
+      x-speakeasy-name-override: addTags
+  - target: $.paths["/transactions/{transactionId}/relationships/tags"].delete
+    update:
+      operationId: removeTransactionTags
+      x-speakeasy-group: transactions
+      x-speakeasy-name-override: removeTags
+  - target: $.paths["/transactions"].get
+    update:
+      operationId: listTransactions
+      x-speakeasy-group: transactions
+      x-speakeasy-name-override: list
+  - target: $.paths["/transactions/{id}"].get
+    update:
+      operationId: getTransaction
+      x-speakeasy-group: transactions
+      x-speakeasy-name-override: getById
+  - target: $.paths["/accounts/{accountId}/transactions"].get
+    update:
+      operationId: listAccountTransactions
+      x-speakeasy-group: transactions
+      x-speakeasy-name-override: listByAccount
+  - target: $.paths["/webhooks"].get
+    update:
+      operationId: listWebhooks
+      x-speakeasy-group: webhooks
+      x-speakeasy-name-override: list
+  - target: $.paths["/webhooks"].post
+    update:
+      operationId: createWebhook
+      x-speakeasy-group: webhooks
+      x-speakeasy-name-override: create
+  - target: $.paths["/webhooks/{id}"].get
+    update:
+      operationId: getWebhook
+      x-speakeasy-group: webhooks
+      x-speakeasy-name-override: getById
+  - target: $.paths["/webhooks/{id}"].delete
+    update:
+      operationId: deleteWebhook
+      x-speakeasy-group: webhooks
+      x-speakeasy-name-override: delete
+  - target: $.paths["/webhooks/{webhookId}/ping"].post
+    update:
+      operationId: pingWebhook
+      x-speakeasy-group: webhooks
+      x-speakeasy-name-override: ping
+  - target: $.paths["/webhooks/{webhookId}/logs"].get
+    update:
+      operationId: listWebhookLogs
+      x-speakeasy-group: webhooks
+      x-speakeasy-name-override: listLogs
